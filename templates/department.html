@@ -1,0 +1,25 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[sp := "generated/data/routes/_site.json"]$[s := inject(sp)]@input('templates/partials/head.html')
+<body class="search-page">
+@input('templates/partials/header.html')
+<main id="content" class="wrap">
+  <p class="kicker">@if(d.department){Department collection} else {Collection family}</p>
+  <h1>$[html_escape(d.heading)]</h1>
+  <p class="intro">@if(d.department){Records with collection code $[html_escape(d.code)] in the pinned specimen snapshot: $[d.count] records.} else {$[d.count] $[html_escape(d.label)] records in this pinned snapshot.} Static record pages are directly browsable; the search below queries an isolated local index.</p>
+  <form id="search-form" class="filters" action="/search" method="get" role="search" data-default-dept="@if(d.department){$[attr_escape(d.department)]}" data-default-family="@if(d.family){$[attr_escape(d.family)]}">
+    <div class="field wide"><label for="q">Keywords</label><input id="q" name="q" type="search" placeholder="scientific name, catalogue number, locality" autocomplete="off"></div>
+    <div class="field"><label for="family">Family</label><select id="family" name="family"><option value="">All families</option><option value="specimens">Specimens</option><option value="indexlots">Index lots</option><option value="artefacts">Artefacts</option></select></div>
+    <div class="field"><label for="dept">Department</label><input id="dept" name="dept" type="text" placeholder="e.g. Entomology"></div>
+    <div class="field"><label for="country">Country</label><input id="country" name="country" type="text" placeholder="e.g. Kenya"></div>
+    <div class="field submit-field"><button type="submit">Search records</button><a href="/search">Clear</a></div>
+  </form>
+  <div id="search-status" class="status" role="status" aria-live="polite">Loading search service…</div>
+  <div id="search-facets" class="facet-strip" aria-label="Top facets"></div>
+  <ol id="results" class="results"></ol>
+  <nav id="pagination" class="pagination" aria-label="Search result pages"></nav>
+  <noscript><p class="notice">JavaScript is required to query the search service and paginate results in this static experiment. All record pages remain directly browsable without JavaScript.</p></noscript>
+  <p class="fine">Family entry points: @for(f : s.families){<a href="/collections/$[attr_escape(f.key)]">$[html_escape(f.label)]</a> · } <a href="/search">all records</a>.</p>
+  @content
+</main>
+@input('templates/partials/footer.html')
+<script src="@path('public/assets/search.js')"></script>
+</body></html>

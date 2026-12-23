@@ -1,0 +1,7 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="fallback-page">
+@input('templates/partials/header.html')
+<main id="content" class="wrap"><h1>@if(d.t){$[html_escape(d.t)]} else {Natural History Museum London Data Portal migration experiment}</h1><p>@if(d.m){$[html_escape(d.m)]}</p></main>
+@content
+@input('templates/partials/footer.html')
+</body></html>

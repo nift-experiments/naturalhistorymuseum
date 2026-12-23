@@ -1,0 +1,58 @@
+<main id="content" class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/collections/$[attr_escape(d.f)]">$[html_escape(d.fl)]s</a><span aria-hidden="true">/</span><span>$[html_escape(d.cat)]</span></nav>
+  <article class="record">
+    <header class="record-head">
+      <p class="kicker">$[html_escape(d.fl)] record · $[html_escape(d.dept)]</p>
+      <h1>$[html_escape(d.heading)]</h1>
+      <p class="meta-line">
+        @if(d.cat){<span>Catalogue $[html_escape(d.cat)]</span>}
+        @if(d.occ){<span>Occurrence $[html_escape(d.occ)]</span>}
+        @if(d.coll){<span>$[html_escape(d.coll)] · $[html_escape(d.dept)]</span>}
+        @if(d.ts){<span>Type $[html_escape(d.ts)]</span>}
+      </p>
+      @if(d.summary){<p class="lede">$[html_escape(d.summary)]</p>}
+    </header>
+    <div class="record-grid">
+      <div class="record-main">
+        @for(g : d.groups){
+        <section class="panel">
+          <h2>$[html_escape(g[0])]</h2>
+          <dl class="facts">
+            @for(row : g[1]){<dt>$[html_escape(row[0])]</dt><dd>$[html_escape(row[1])]</dd>}
+          </dl>
+        </section>
+        }
+      </div>
+      <aside class="record-aside">
+        @if(d.mc){
+        <section class="panel media-panel">
+          <h2>Media metadata <span class="chip">$[d.mc]</span></h2>
+          <p class="note">Media files and previews are not reproduced, downloaded or hotlinked. Metadata is retained for attribution and rights review.</p>
+          @for(m : d.media){
+          <article class="media-item">
+            <div class="media-placeholder" aria-hidden="true">Media not reproduced</div>
+            <div>
+              <p class="media-text">$[html_escape(m.t)]</p>
+              @if(m.l){<p><a href="$[attr_escape(m.l)]" rel="nofollow noreferrer">Authoritative media identifier</a></p>}
+            </div>
+          </article>
+          }
+        </section>
+        }
+        <section class="panel rights">
+          <h2>Data and rights</h2>
+          <dl class="compact">
+            <dt>Record licence</dt><dd>@if(d.licence.uri){<a href="$[attr_escape(d.licence.uri)]" rel="nofollow noreferrer">$[html_escape(d.licence.name)]</a>} else {$[html_escape(d.licence.name)]}</dd>
+            <dt>Collection</dt><dd>$[html_escape(d.fl)] record $[html_escape(d.rid)]</dd>
+            <dt>Department</dt><dd>$[html_escape(d.dept)]</dd>
+            @if(d.created){<dt>Source created</dt><dd>$[html_escape(d.created)]</dd>}
+            @if(d.mod){<dt>Source modified</dt><dd>$[html_escape(d.mod)]</dd>}
+            <dt>Authoritative record</dt><dd><a href="$[attr_escape(d.src)]" rel="nofollow noreferrer">data.nhm.ac.uk record</a></dd>
+          </dl>
+          <p class="fine">Unofficial Nift Labs experiment. See <a href="/licences">Data, rights and attribution</a> and the authoritative Data Portal record for current terms. Scientific names and determinations follow the pinned upstream metadata snapshot.</p>
+        </section>
+      </aside>
+    </div>
+  </article>
+  @content
+</main>

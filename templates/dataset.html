@@ -1,0 +1,27 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="text-page">
+@input('templates/partials/header.html')
+<main id="content" class="wrap narrow">
+  <p class="kicker">Dataset · $[html_escape(d.licence.code)]</p>
+  <h1>$[html_escape(d.t)]</h1>
+  <p class="lede">$[html_escape(d.notes)]</p>
+  <section class="panel">
+    <h2>Dataset details</h2>
+    <dl class="facts">
+      <dt>Records in this snapshot</dt><dd>$[d.count]</dd>
+      <dt>Resource ID</dt><dd><code>$[html_escape(d.resource_id)]</code></dd>
+      <dt>Package</dt><dd><code>$[html_escape(d.package)]</code></dd>
+      <dt>Licence</dt><dd>@if(d.licence.uri){<a href="$[attr_escape(d.licence.uri)]" rel="nofollow noreferrer">$[html_escape(d.licence.name)]</a>} else {$[html_escape(d.licence.name)]}</dd>
+      @if(d.doi){<dt>DOI</dt><dd>$[html_escape(d.doi)]</dd>}
+      <dt>Authoritative dataset</dt><dd><a href="$[attr_escape(d.official)]" rel="nofollow noreferrer">data.nhm.ac.uk dataset page</a></dd>
+    </dl>
+  </section>
+  <section class="panel">
+    <h2>Explore</h2>
+    <p><a class="button-link" href="/search?family=$[attr_escape(d.family)]">Search $[html_escape(d.label)] records</a> · <a href="/collections/$[attr_escape(d.family)]">Browse $[html_escape(d.label)] collection</a></p>
+    @if(d.family == 'specimens'){<p class="fine">Department entry points: <a href="/search/entomology">Entomology</a>, <a href="/search/zoology">Zoology</a>, <a href="/search/botany">Botany</a>, <a href="/search/palaeontology">Palaeontology</a>, <a href="/search/mineralogy">Mineralogy</a>.</p>}
+  </section>
+  @content
+</main>
+@input('templates/partials/footer.html')
+</body></html>

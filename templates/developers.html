@@ -1,0 +1,19 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<body class="text-page">
+@input('templates/partials/header.html')
+<main id="content" class="wrap narrow">
+  <p class="kicker">Reproduction and APIs</p>
+  <h1>Developers and data</h1>
+  <p class="lede">The static public catalogue is generated from a pinned public API snapshot. Authoritative APIs, datastore services and specialist tools remain available upstream.</p>
+  <section class="panel prose">
+    <h2>Upstream APIs</h2>
+    <p>The museum publishes CKAN APIs including <code>datastore_search</code> and the versioned datastore query actions. Respect the museum's documented rate guidance (below five requests per second) and use caching and descriptive user agents. This experiment used a queued bulk export and conservative pagination with no concurrency circumvention of rate limits.</p>
+    <h2>This experiment</h2>
+    <p>Repository scripts acquire raw pages, normalise them into compact contexts, render pages with Nift, build a separate SQLite FTS5 search index, generate partitioned sitemaps and verify record fidelity. Raw multi-gigabyte snapshots and generated output are kept outside Git; instructions reproduce acquisition from scratch.</p>
+    <h2>Route semantics</h2>
+    <p>Record pages use the upstream Dataset Portal route shape (<code>/dataset/&lt;package&gt;/resource/&lt;resource_id&gt;/record/&lt;record_id&gt;</code>) without the <code>.json</code> variant. The upstream <code>/object/&lt;uuid&gt;</code> alias requires a live identifier resolver and is not represented as millions of duplicate static redirect files; use the authoritative occurrence identifier and source link on each record.</p>
+  </section>
+  @content
+</main>
+@input('templates/partials/footer.html')
+</body></html>

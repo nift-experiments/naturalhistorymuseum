@@ -1,0 +1,21 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]$[sp := "generated/data/routes/_site.json"]$[s := inject(sp)]@input('templates/partials/head.html')
+<body class="text-page">
+@input('templates/partials/header.html')
+<main id="content" class="wrap narrow">
+  <p class="kicker">About the experiment</p>
+  <h1>About this migration</h1>
+  <p class="lede">This site is an independent Nift Labs experiment: a static publication of public collection metadata from the Natural History Museum London Data Portal, built with Nift v4.20.0. It is not an official Natural History Museum website.</p>
+  <section class="panel prose">
+    <h2>What is included</h2>
+    <p>The snapshot contains $[s.total] collection records: specimens, index lots and artefacts. Each record page preserves the source fields, identifiers, scientific names, collection membership, locality and stratigraphy fields, media metadata and rights statements. Overview pages provide dataset, department and collection entry points.</p>
+    <h2>What remains dynamic upstream</h2>
+    <p>The museum's Data Portal remains authoritative for dataset updates, versioned records, corrections, authenticated and administrative workflows, scientific data ingestion, map and image viewers, bulk downloads, DOIs, and advanced faceted or geographic queries. This experiment does not attempt to reproduce the complete CKAN deployment or its private service configuration.</p>
+    <h2>Architecture</h2>
+    <p>A native Go preparation stage normalises the pinned snapshot into compact per-record contexts and a route registry. Nift renders static HTML. A separate SQLite FTS5 service provides search. See the repository documentation for measurements, verification and reproduction instructions.</p>
+    <h2>Provenance</h2>
+    <p>Upstream software investigated: CKAN 2.9.9.3, <code>ckanext-nhm</code> 7.8.7, <code>ckanext-versioned-datastore</code> 6.10.2. Public API snapshot pinned $[html_escape(s.snapshot)]. Search, records and licensing details are documented in <a href="/licences">Data, rights and attribution</a>.</p>
+  </section>
+  @content
+</main>
+@input('templates/partials/footer.html')
+</body></html>
