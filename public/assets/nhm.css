@@ -158,3 +158,6 @@ dl.compact dd{margin:0;overflow-wrap:anywhere}
   .media-placeholder{min-height:48px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.facts-text{white-space:pre-line;color:var(--ink);font-size:.9rem;line-height:1.72;overflow-wrap:anywhere}
+.facts-text::first-letter{font-weight:600}

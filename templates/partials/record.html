@@ -14,12 +14,10 @@
     </header>
     <div class="record-grid">
       <div class="record-main">
-        @for(g : d.groups){
+        @for(g : d.sections){
         <section class="panel">
           <h2>$[html_escape(g[0])]</h2>
-          <dl class="facts">
-            @for(row : g[1]){<dt>$[html_escape(row[0])]</dt><dd>$[html_escape(row[1])]</dd>}
-          </dl>
+          <div class="facts-text">$[html_escape(g[1])]</div>
         </section>
         }
       </div>
