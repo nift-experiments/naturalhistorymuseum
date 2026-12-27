@@ -13,3 +13,22 @@ Generated from campaign evidence ({"hostname": "localhost", "os": "Linux-6.8.0-1
 | 7204791 | 510.84 | 3450.33 | 338.83 | 80.9 | 8748.871 |
 
 Raw evidence JSON is in `investigation/evidence/`. Full report: https://lab.nift.dev/sites/naturalhistorymuseum/
+## Round-four v4.22.0
+
+| Workload | Result (faithful) |
+|---|---:|
+| Full build v4.21 legacy | 44.01 min · 8960376 KiB peak RSS |
+| Full build v4.22 legacy | 41.30 min · 8312760 KiB |
+| Full build v4.22 VM require | 27.69 min · 8313732 KiB |
+| Global settled no-op (v4.22 legacy) | 69.5 s |
+| Global status (v4.22 legacy) | 61.6 s |
+| Complete single-record edit (v4.22 legacy) | 0.085 s |
+| Complete 1,000 contiguous edits (v4.22 VM) | 1.20 s |
+| Complete 1,000 random edits (v4.22 VM) | 1.62 s |
+| Complete add 1 record (integrated legacy) | 0.227 s |
+| Complete add 1,000 records (integrated legacy) | 2.69 s |
+| Complete delete 1 record (integrated legacy) | 9.94 s |
+| Complete delete 1,000 records (integrated legacy) | 10.7 s |
+| Clean targeted specimen command wall median | 0.006 s |
+
+Standalone targeted command wall values are sensitive to host page-cache state; the Nift-only target stage inside complete publication is ~0.010 s legacy / 0.020 s VM. Raw bench JSON and logs are retained externally under `nhm-v422-work/evidence/`; compact raw evidence is in `investigation/evidence/round-four.json`. Known limitations and v4.23 handover: `docs/ROUND-FOUR.md`. Full report: https://lab.nift.dev/sites/naturalhistorymuseum/.
