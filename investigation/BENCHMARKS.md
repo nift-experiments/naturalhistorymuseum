@@ -32,3 +32,20 @@ Raw evidence JSON is in `investigation/evidence/`. Full report: https://lab.nift
 | Clean targeted specimen command wall median | 0.006 s |
 
 Standalone targeted command wall values are sensitive to host page-cache state; the Nift-only target stage inside complete publication is ~0.010 s legacy / 0.020 s VM. Raw bench JSON and logs are retained externally under `nhm-v422-work/evidence/`; compact raw evidence is in `investigation/evidence/round-four.json`. Known limitations and v4.23 handover: `docs/ROUND-FOUR.md`. Full report: https://lab.nift.dev/sites/naturalhistorymuseum/.
+
+## Round-five v4.23.0
+
+| Workload | Result (faithful) |
+|---|---:|
+| Full build VM v4.23 (4 threads) | 29.04 min · 8.54 GiB peak RSS |
+| Full build legacy v4.23 | 46.82 min · 8.50 GiB |
+| Global settled no-op | 6.31 s |
+| Global status | 6.17 s |
+| Complete single-record edit | 2.62 s |
+| Complete 1,000 contiguous edits | 3.56 s |
+| Complete 1,000 random edits | 3.97 s |
+| Complete add 1 / 1,000 records | 3.12 s / 10.5 s |
+| Complete delete 1 / 1,000 records | 3.04 s / 3.70 s |
+| Clean targeted specimen command median | 2474.4 ms |
+
+Raw evidence: `nhm-v423-campaign/evidence/` and `investigation/evidence/round-five.json`; full report: https://lab.nift.dev/sites/naturalhistorymuseum/.
